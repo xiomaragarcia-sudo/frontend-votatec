@@ -1,12 +1,12 @@
 import type { Lista } from '@/types';
 
-// Símbolo de la lista: el color identifica, el emoji y las siglas también (nunca solo color)
+// Símbolo de la lista: color + emoji + siglas (la identidad nunca depende solo del color)
 export default function ListaSimbolo({ lista, size = 'md' }: { lista: Pick<Lista, 'simbolo' | 'color' | 'siglas'>; size?: 'sm' | 'md' | 'lg' }) {
-  const s = { sm: 'h-8 w-8 text-base', md: 'h-12 w-12 text-2xl', lg: 'h-16 w-16 text-3xl' }[size];
+  const s = { sm: 'h-8 w-8 text-base rounded-full', md: 'h-12 w-12 text-2xl rounded-2xl', lg: 'h-16 w-16 text-3xl rounded-2xl' }[size];
   return (
     <span
-      className={`grid shrink-0 place-items-center rounded-xl ${s}`}
-      style={{ background: `${lista.color}22`, boxShadow: `inset 0 0 0 2px ${lista.color}` }}
+      className={`grid shrink-0 place-items-center ${s}`}
+      style={{ background: `linear-gradient(145deg, ${lista.color}33, ${lista.color}14)`, boxShadow: `inset 0 0 0 2px ${lista.color}, 0 0 0 2px white` }}
       title={lista.siglas}
       aria-hidden
     >

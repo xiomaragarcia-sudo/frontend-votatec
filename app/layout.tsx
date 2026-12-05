@@ -1,9 +1,10 @@
 import './globals.css';
 import type { Metadata } from 'next';
-import { Plus_Jakarta_Sans } from 'next/font/google';
+import { Geist, Geist_Mono } from 'next/font/google';
 import Navbar from '@/components/Navbar';
 
-const jakarta = Plus_Jakarta_Sans({ variable: '--font-jakarta', subsets: ['latin'] });
+const geist = Geist({ variable: '--font-geist', subsets: ['latin'] });
+const geistMono = Geist_Mono({ variable: '--font-geist-mono', subsets: ['latin'] });
 
 export const metadata: Metadata = {
   title: 'VotaTec · Elecciones Centro de Estudiantes TECSUP',
@@ -12,12 +13,12 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es" className={`${jakarta.variable} antialiased`}>
+    <html lang="es" className={`${geist.variable} ${geistMono.variable} antialiased`}>
       <body className="flex min-h-screen flex-col font-sans">
         <Navbar />
         <main className="flex-1">{children}</main>
-        <footer className="border-t border-slate-200 bg-white py-5 text-center text-xs text-slate-500">
-          VotaTec · Proyecto académico — Desarrollo Web Avanzado, TECSUP · Next.js + Express + MySQL
+        <footer className="mt-10 border-t border-slate-900/5 py-6 text-center text-xs text-slate-500">
+          <span className="font-semibold text-slate-700">VotaTec</span> · Proyecto académico — Desarrollo Web Avanzado, TECSUP · Next.js · Express · MySQL
         </footer>
       </body>
     </html>

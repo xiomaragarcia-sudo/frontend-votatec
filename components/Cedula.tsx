@@ -37,15 +37,16 @@ export default function Cedula({ eleccionId, titulo, listas }: { eleccionId: num
 
   if (constancia) {
     return (
-      <div className="entrar mx-auto max-w-xl tarjeta overflow-hidden text-center">
-        <div className="bg-emerald-600 px-6 py-8 text-white">
-          <p className="text-6xl" aria-hidden>✅</p>
-          <h2 className="mt-3 text-2xl font-extrabold">¡Voto registrado!</h2>
-          <p className="text-white/85">{constancia.eleccion}</p>
+      <div className="entrar tarjeta mx-auto max-w-xl overflow-hidden text-center">
+        <div className="relative overflow-hidden bg-gradient-to-br from-emerald-500 to-[#00a888] px-6 py-10 text-white">
+          <div className="fondo-urna absolute inset-0" aria-hidden />
+          <p className="relative mx-auto grid h-20 w-20 place-items-center rounded-full bg-white/20 text-5xl ring-1 ring-white/30" aria-hidden>✓</p>
+          <h2 className="relative mt-3 text-3xl font-bold tracking-tight">¡Voto registrado!</h2>
+          <p className="relative text-white/85">{constancia.eleccion}</p>
         </div>
         <div className="p-6">
           <p className="text-sm font-semibold uppercase tracking-wide text-slate-500">Tu constancia de votación</p>
-          <p className="my-3 select-all rounded-xl bg-slate-100 px-4 py-4 font-mono text-2xl font-bold tracking-wider text-tinta">{constancia.codigo}</p>
+          <p className="my-3 select-all rounded-2xl bg-slate-50 px-4 py-5 font-mono text-2xl font-semibold tracking-wider text-tinta ring-1 ring-dashed ring-slate-300">{constancia.codigo}</p>
           <button
             className="btn-claro"
             onClick={() => { navigator.clipboard?.writeText(constancia.codigo); setCopiado(true); }}
@@ -66,10 +67,13 @@ export default function Cedula({ eleccionId, titulo, listas }: { eleccionId: num
   return (
     <div>
       <div className="tarjeta overflow-hidden">
-        <div className="fondo-urna bg-tinta px-6 py-5 text-white">
-          <p className="text-xs font-semibold uppercase tracking-widest text-white/60">Cédula de votación electrónica</p>
-          <h1 className="text-xl font-extrabold">{titulo}</h1>
-          <p className="text-sm text-white/70">Marca UNA opción. Tu voto es secreto.</p>
+        <div className="fondo-aurora relative px-6 py-7 text-white sm:px-8">
+          <div className="fondo-urna absolute inset-0" aria-hidden />
+          <div className="relative">
+            <span className="chip bg-white/10 text-white/80 ring-1 ring-white/15">🗳️ Cédula de votación electrónica</span>
+            <h1 className="mt-3 text-2xl font-bold tracking-tight">{titulo}</h1>
+            <p className="mt-1 text-sm text-white/60">Marca <b className="text-white">una</b> opción · Tu voto es secreto</p>
+          </div>
         </div>
         <div className="grid gap-3 p-4 sm:grid-cols-2 sm:p-6">
           {listas.map((l) => {
@@ -80,8 +84,8 @@ export default function Cedula({ eleccionId, titulo, listas }: { eleccionId: num
                 key={l.id}
                 onClick={() => setSel(o)}
                 aria-pressed={activo}
-                className={`relative flex items-start gap-4 rounded-2xl border-2 p-4 text-left transition ${activo ? 'bg-slate-50' : 'border-slate-200 hover:border-slate-400'}`}
-                style={activo ? { borderColor: l.color } : undefined}
+                className={`relative flex items-start gap-4 rounded-3xl border-2 p-4 text-left transition duration-200 ${activo ? 'scale-[1.01] shadow-lg' : 'border-slate-200/80 hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-md'}`}
+                style={activo ? { borderColor: l.color, background: `linear-gradient(145deg, ${l.color}14, white 60%)`, boxShadow: `0 12px 30px -14px ${l.color}` } : undefined}
               >
                 <ListaSimbolo lista={l} size="lg" />
                 <div className="min-w-0 flex-1">
@@ -89,7 +93,7 @@ export default function Cedula({ eleccionId, titulo, listas }: { eleccionId: num
                   <p className="font-bold text-tinta">{l.nombre}</p>
                   <p className="mt-1 text-xs text-slate-500">{l.candidatos?.map((c) => `${c.cargo}: ${c.nombre}`).slice(0, 2).join(' · ')}</p>
                 </div>
-                <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-lg border-2 text-xl font-black ${activo ? 'border-tinta text-tinta' : 'border-slate-300 text-transparent'}`} aria-hidden>✕</span>
+                <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-full text-sm font-bold text-white transition ${activo ? '' : 'ring-2 ring-slate-300'}`} style={activo ? { background: l.color } : undefined} aria-hidden>{activo ? '✓' : ''}</span>
               </button>
             );
           })}
@@ -100,21 +104,21 @@ export default function Cedula({ eleccionId, titulo, listas }: { eleccionId: num
                 key={o.tipo}
                 onClick={() => setSel(o)}
                 aria-pressed={activo}
-                className={`flex items-center gap-4 rounded-2xl border-2 border-dashed p-4 text-left transition ${activo ? 'border-tinta bg-slate-50' : 'border-slate-300 hover:border-slate-400'}`}
+                className={`flex items-center gap-4 rounded-3xl border-2 border-dashed p-4 text-left transition duration-200 ${activo ? 'border-tinta bg-slate-50 shadow-lg' : 'border-slate-300 hover:-translate-y-0.5 hover:border-slate-400'}`}
               >
-                <span className="grid h-16 w-16 place-items-center rounded-xl bg-slate-100 text-3xl" aria-hidden>{o.tipo === 'BLANCO' ? '⬜' : '🚫'}</span>
+                <span className="grid h-16 w-16 place-items-center rounded-2xl bg-slate-100 text-3xl" aria-hidden>{o.tipo === 'BLANCO' ? '⬜' : '🚫'}</span>
                 <div className="flex-1">
                   <p className="font-bold text-tinta">{o.tipo === 'BLANCO' ? 'Voto en blanco' : 'Voto nulo'}</p>
                   <p className="text-xs text-slate-500">{o.tipo === 'BLANCO' ? 'No eliges a ninguna lista' : 'Anulas tu voto de forma voluntaria'}</p>
                 </div>
-                <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-lg border-2 text-xl font-black ${activo ? 'border-tinta text-tinta' : 'border-slate-300 text-transparent'}`} aria-hidden>✕</span>
+                <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-full text-sm font-bold text-white ${activo ? 'bg-tinta' : 'ring-2 ring-slate-300'}`} aria-hidden>{activo ? '✓' : ''}</span>
               </button>
             );
           })}
         </div>
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 p-4 sm:px-6">
           <p className="text-sm text-slate-600">{sel ? <>Elegiste: <b>{nombreOpcion(sel)}</b></> : 'Aún no marcas ninguna opción'}</p>
-          <button disabled={!sel} onClick={() => setConfirmar(true)} className="btn-primario px-6">Continuar</button>
+          <button disabled={!sel} onClick={() => setConfirmar(true)} className="btn-primario px-8 py-3">Continuar →</button>
         </div>
       </div>
       {error && <p role="alert" className="mt-4 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700 ring-1 ring-red-200">{error}</p>}
@@ -123,7 +127,7 @@ export default function Cedula({ eleccionId, titulo, listas }: { eleccionId: num
         <div className="fixed inset-0 z-50 grid place-items-center bg-black/50 p-4" role="dialog" aria-modal>
           <div className="entrar w-full max-w-md tarjeta p-6 text-center">
             <p className="text-5xl" aria-hidden>🗳️</p>
-            <h2 className="mt-3 text-xl font-extrabold text-tinta">¿Confirmas tu voto?</h2>
+            <h2 className="mt-3 text-2xl font-bold tracking-tight text-tinta">¿Confirmas tu voto?</h2>
             <p className="mt-2 text-slate-600">Votarás por <b>{nombreOpcion(sel)}</b>.</p>
             <p className="mt-1 text-sm text-slate-500">Una vez emitido no se puede cambiar.</p>
             <div className="mt-6 flex justify-center gap-2">

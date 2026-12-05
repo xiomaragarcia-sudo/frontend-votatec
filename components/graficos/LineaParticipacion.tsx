@@ -13,7 +13,7 @@ export default function LineaParticipacion({ participacion, oscuro = false }: { 
     return <p className={`py-8 text-center text-sm ${oscuro ? 'text-white/60' : 'text-slate-500'}`}>Aún no hay votos registrados.</p>;
   }
 
-  const W = 960, H = 220, pl = 40, pr = 16, pt = 14, pb = 28;
+  const W = 960, H = 240, pl = 44, pr = 16, pt = 16, pb = 32;
   const maxY = Math.max(participacion.padronTotal ? Math.min(participacion.padronTotal, Math.ceil(datos.at(-1)!.acumulado * 1.15)) : 1, 1);
   const x = (i: number) => pl + (datos.length === 1 ? (W - pl - pr) / 2 : (i / (datos.length - 1)) * (W - pl - pr));
   const y = (v: number) => pt + (1 - v / maxY) * (H - pt - pb);
@@ -39,13 +39,13 @@ export default function LineaParticipacion({ participacion, oscuro = false }: { 
         {ticks.map((t) => (
           <g key={t}>
             <line x1={pl} x2={W - pr} y1={y(t)} y2={y(t)} stroke={grid} strokeWidth={1} />
-            <text x={pl - 8} y={y(t) + 4} textAnchor="end" fontSize={12} fill={texto}>{t}</text>
+            <text x={pl - 10} y={y(t) + 5} textAnchor="end" fontSize={16} fill={texto}>{t}</text>
           </g>
         ))}
         <path d={area} fill={color} opacity={0.12} />
         <path d={linea} fill="none" stroke={color} strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />
         {datos.map((d, i) => (
-          <text key={d.hora} x={x(i)} y={H - 6} textAnchor={datos.length > 1 && i === 0 ? 'start' : datos.length > 1 && i === datos.length - 1 ? 'end' : 'middle'} fontSize={12} fill={texto}>{hora(d.hora)}</text>
+          <text key={d.hora} x={x(i)} y={H - 8} textAnchor={datos.length > 1 && i === 0 ? 'start' : datos.length > 1 && i === datos.length - 1 ? 'end' : 'middle'} fontSize={16} fill={texto}>{hora(d.hora)}</text>
         ))}
         {sel && activo !== null && (
           <g>

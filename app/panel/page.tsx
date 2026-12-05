@@ -34,7 +34,7 @@ export default async function PanelPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-extrabold text-tinta">Hola, {user.nombre}</h1>
+        <h1 className="text-3xl font-bold tracking-tight text-tinta">Hola, {user.nombre}</h1>
         {!admin && miLista && (
           <p className="mt-1 text-slate-600">Eres personero de la lista <b>{miLista.nombre} ({miLista.siglas})</b>. Tu labor: vigilar que el proceso sea limpio y firmar el acta de escrutinio.</p>
         )}
@@ -44,7 +44,7 @@ export default async function PanelPage() {
         {tiles.map((t) => (
           <div key={t.label} className="tarjeta p-5">
             <p className="text-sm text-slate-500"><span aria-hidden>{t.icono}</span> {t.label}</p>
-            <p className="mt-1 text-3xl font-extrabold tabular-nums text-tinta">{num(t.valor)}</p>
+            <p className="mt-1 text-3xl font-bold tabular-nums tracking-tight text-tinta">{num(t.valor)}</p>
           </div>
         ))}
       </div>

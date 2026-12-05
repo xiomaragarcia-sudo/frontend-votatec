@@ -15,8 +15,8 @@ export default async function PanelLayout({ children }: { children: React.ReactN
         <p className="text-sm font-semibold uppercase tracking-widest text-slate-500">
           {admin ? 'Panel del comité electoral' : 'Panel del personero'}
         </p>
-        <nav className="flex flex-wrap gap-1 rounded-xl bg-white p-1 ring-1 ring-slate-200">
-          {links.map((l) => <Link key={l.href} href={l.href} className="rounded-lg px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-100">{l.label}</Link>)}
+        <nav className="flex flex-wrap gap-1 rounded-full bg-white p-1 shadow-sm ring-1 ring-slate-900/[0.06]">
+          {links.map((l) => <Link key={l.href} href={l.href} className="rounded-full px-4 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-100">{l.label}</Link>)}
         </nav>
       </div>
       {children}

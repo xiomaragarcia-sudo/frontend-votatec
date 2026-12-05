@@ -11,7 +11,7 @@ function Aviso({ icono, titulo, texto, id }: { icono: string; titulo: string; te
   return (
     <div className="mx-auto max-w-lg tarjeta p-8 text-center">
       <p className="text-5xl" aria-hidden>{icono}</p>
-      <h1 className="mt-3 text-xl font-extrabold text-tinta">{titulo}</h1>
+      <h1 className="mt-3 text-2xl font-bold tracking-tight text-tinta">{titulo}</h1>
       <p className="mt-2 text-slate-600">{texto}</p>
       <div className="mt-6 flex justify-center gap-2">
         <Link href="/verificar" className="btn-claro">🧾 Verificar mi voto</Link>

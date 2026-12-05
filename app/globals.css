@@ -1,31 +1,65 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-jakarta);
-  --color-tinta: #0b1f3a;     /* azul noche de la marca */
+  --font-sans: var(--font-geist);
+  --font-mono: var(--font-geist-mono);
+  --color-tinta: #070d1f;      /* casi negro azulado */
+  --color-tinta-2: #0e1a3a;
   --color-marca: #257de0;
-  --color-marca-oscuro: #1a5fb0;
-  --color-superficie: #f4f6fa;
+  --color-marca-oscuro: #1a64bd;
+  --color-aqua: #00b894;
+  --color-superficie: #f5f7fb;
 }
 
 html { scroll-behavior: smooth; }
-body { background: var(--color-superficie); color: #191919; }
+body {
+  background:
+    radial-gradient(900px 500px at 100% -10%, rgb(37 125 224 / 0.08), transparent 60%),
+    radial-gradient(700px 400px at -10% 30%, rgb(0 184 148 / 0.06), transparent 60%),
+    var(--color-superficie);
+  color: #191919;
+}
 
-@utility tarjeta { @apply rounded-2xl bg-white shadow-sm ring-1 ring-slate-200; }
-@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50; }
-@utility btn-primario { @apply btn bg-marca text-white hover:bg-marca-oscuro; }
-@utility btn-oscuro { @apply btn bg-tinta text-white hover:bg-black; }
-@utility btn-claro { @apply btn bg-white text-slate-800 ring-1 ring-slate-300 hover:bg-slate-50; }
+@utility tarjeta { @apply rounded-3xl bg-white shadow-[0_1px_2px_rgb(7_13_31/0.04),0_12px_32px_-16px_rgb(7_13_31/0.18)] ring-1 ring-slate-900/[0.06]; }
+@utility tarjeta-hover { @apply transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_1px_2px_rgb(7_13_31/0.04),0_20px_40px_-18px_rgb(7_13_31/0.28)]; }
+@utility vidrio { @apply bg-white/[0.06] ring-1 ring-white/10 backdrop-blur-xl; }
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition duration-200 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50; }
+@utility btn-primario { @apply btn bg-gradient-to-b from-[#3a8cf0] to-[#1f6fd1] text-white shadow-[0_8px_24px_-8px_rgb(37_125_224/0.7),inset_0_1px_0_rgb(255_255_255/0.25)] hover:brightness-110; }
+@utility btn-oscuro { @apply btn bg-tinta text-white shadow-[0_8px_24px_-10px_rgb(7_13_31/0.6)] hover:bg-tinta-2; }
+@utility btn-claro { @apply btn bg-white text-slate-800 ring-1 ring-slate-900/10 hover:bg-slate-50 hover:ring-slate-900/20; }
+@utility btn-vidrio { @apply btn vidrio text-white hover:bg-white/[0.12]; }
 @utility btn-peligro { @apply btn bg-red-600 text-white hover:bg-red-700; }
-@utility input { @apply w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm outline-none transition focus:border-marca focus:ring-2 focus:ring-marca/20; }
+@utility input { @apply w-full rounded-2xl border border-slate-200 bg-slate-50/70 px-4 py-3 text-sm outline-none transition placeholder:text-slate-400 focus:border-marca focus:bg-white focus:ring-4 focus:ring-marca/15; }
 @utility etiqueta { @apply mb-1.5 block text-sm font-medium text-slate-700; }
+@utility chip { @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold; }
 
+/* Fondo oscuro con brillos de color (hero, pantalla del proyector) */
+.fondo-aurora {
+  background-color: var(--color-tinta);
+  background-image:
+    radial-gradient(600px 300px at 15% 0%, rgb(37 125 224 / 0.35), transparent 70%),
+    radial-gradient(500px 300px at 90% 20%, rgb(0 184 148 / 0.22), transparent 70%),
+    radial-gradient(500px 260px at 60% 110%, rgb(244 114 48 / 0.16), transparent 70%);
+}
 .fondo-urna {
-  background-image: radial-gradient(circle at 1px 1px, rgb(255 255 255 / 0.08) 1px, transparent 0);
-  background-size: 22px 22px;
+  background-image: radial-gradient(circle at 1px 1px, rgb(255 255 255 / 0.07) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+.texto-degradado {
+  background: linear-gradient(90deg, #6fb2ff, #3fe0bd 60%, #ffb38a);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 
 @keyframes latido { 0%, 100% { opacity: 1 } 50% { opacity: .35 } }
 .en-vivo { animation: latido 1.6s ease-in-out infinite; }
-@keyframes entrar { from { opacity: 0; transform: translateY(8px) } to { opacity: 1; transform: none } }
-.entrar { animation: entrar .5s ease-out both; }
+@keyframes pulso { 0% { box-shadow: 0 0 0 0 rgb(239 68 68 / .55) } 100% { box-shadow: 0 0 0 10px rgb(239 68 68 / 0) } }
+.punto-vivo { animation: pulso 1.6s ease-out infinite; }
+@keyframes entrar { from { opacity: 0; transform: translateY(10px) } to { opacity: 1; transform: none } }
+.entrar { animation: entrar .55s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes flotar { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-6px) } }
+.flotar { animation: flotar 4s ease-in-out infinite; }
+@keyframes brillo { 0%, 100% { opacity: .5; transform: scale(1) } 50% { opacity: .9; transform: scale(1.08) } }
+.brillo { animation: brillo 3s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .entrar, .flotar, .brillo, .en-vivo, .punto-vivo { animation: none; }
+}

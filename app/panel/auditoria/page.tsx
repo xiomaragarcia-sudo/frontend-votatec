@@ -13,7 +13,7 @@ export default async function AuditoriaPage() {
   const registros = body?.data || [];
   return (
     <div>
-      <h1 className="mb-1 text-2xl font-extrabold text-tinta">Bitácora de auditoría</h1>
+      <h1 className="mb-1 text-3xl font-bold tracking-tight text-tinta">Bitácora de auditoría</h1>
       <p className="mb-4 text-sm text-slate-600">Registro de solo lectura. Los votos aparecen como “VOTO_EMITIDO” sin indicar la opción elegida.</p>
       <div className="tarjeta overflow-x-auto">
         <table className="w-full min-w-[640px] text-sm">

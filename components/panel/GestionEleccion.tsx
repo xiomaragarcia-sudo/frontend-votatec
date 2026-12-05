@@ -93,7 +93,7 @@ export default function GestionEleccion({ inicial, rol, userId }: { inicial: Ele
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <Link href="/panel" className="text-sm text-slate-500 hover:text-tinta">← Panel</Link>
-          <h1 className="mt-1 text-2xl font-extrabold text-tinta">{e.titulo}</h1>
+          <h1 className="mt-1 text-3xl font-bold tracking-tight text-tinta">{e.titulo}</h1>
           <p className="text-sm text-slate-500">{fechaLarga(e.fechaInicio)} — {fechaLarga(e.fechaFin)}</p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -134,9 +134,9 @@ export default function GestionEleccion({ inicial, rol, userId }: { inicial: Ele
             {integ ? (
               <>
                 <div className="grid grid-cols-3 gap-3 text-center">
-                  <div className="rounded-xl bg-slate-50 p-3"><p className="text-xs text-slate-500">Padrón</p><p className="text-2xl font-extrabold tabular-nums">{num(integ.padronTotal)}</p></div>
-                  <div className="rounded-xl bg-slate-50 p-3"><p className="text-xs text-slate-500">Marcados “votó”</p><p className="text-2xl font-extrabold tabular-nums">{num(integ.votaronPadron)}</p></div>
-                  <div className="rounded-xl bg-slate-50 p-3"><p className="text-xs text-slate-500">Votos en urna</p><p className="text-2xl font-extrabold tabular-nums">{num(integ.votosUrna)}</p></div>
+                  <div className="rounded-2xl bg-slate-50 p-4"><p className="text-xs text-slate-500">Padrón</p><p className="text-2xl font-extrabold tabular-nums">{num(integ.padronTotal)}</p></div>
+                  <div className="rounded-2xl bg-slate-50 p-4"><p className="text-xs text-slate-500">Marcados “votó”</p><p className="text-2xl font-extrabold tabular-nums">{num(integ.votaronPadron)}</p></div>
+                  <div className="rounded-2xl bg-slate-50 p-4"><p className="text-xs text-slate-500">Votos en urna</p><p className="text-2xl font-extrabold tabular-nums">{num(integ.votosUrna)}</p></div>
                 </div>
                 <p className={`mt-4 rounded-xl px-4 py-3 text-sm ring-1 ${integ.integridadOk ? 'bg-emerald-50 text-emerald-800 ring-emerald-200' : 'bg-red-50 text-red-700 ring-red-200'}`}>
                   {integ.integridadOk ? '✅' : '🚨'} {integ.mensaje}
@@ -238,7 +238,7 @@ export default function GestionEleccion({ inicial, rol, userId }: { inicial: Ele
       {confirmar && accion && (
         <div className="fixed inset-0 z-50 grid place-items-center bg-black/50 p-4" role="dialog" aria-modal>
           <div className="entrar w-full max-w-md tarjeta p-6">
-            <h2 className="text-xl font-extrabold text-tinta">{accion.boton}</h2>
+            <h2 className="text-2xl font-bold tracking-tight text-tinta">{accion.boton}</h2>
             <p className="mt-2 text-slate-600">{accion.confirma}</p>
             <p className="mt-2 text-sm text-slate-500">Esta acción no se puede deshacer.</p>
             <div className="mt-6 flex justify-end gap-2">
